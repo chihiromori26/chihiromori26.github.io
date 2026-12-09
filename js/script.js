@@ -142,3 +142,20 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeResum
   applyLang(initialLang);
 
 });
+
+// Load the résumé PDF only once the window is visible (Chrome draws blank pages in hidden frames)
+const resumeFrame = document.querySelector('.resume-modal-frame');
+
+document.querySelectorAll('.resume-view-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    // short wait so the window's open animation finishes first
+    setTimeout(() => {
+      resumeFrame.src = resumeFrame.dataset.src + '#view=FitH';
+    }, 250);
+  });
+});
+
+function unloadResume() { resumeFrame.src = 'about:blank'; }
+document.querySelectorAll('[data-close-modal]').forEach(el =>
+  el.addEventListener('click', unloadResume));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') unloadResume(); });
